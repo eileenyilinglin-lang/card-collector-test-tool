@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card Collector Test Tool</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="appShell" class="app-shell">
+    <aside id="eventPanel" class="event-panel collapsed">
+      <button id="eventToggleButton" class="event-toggle" title="事件紀錄">紀錄</button>
+      <div class="event-content">
+        <h2>事件紀錄</h2>
+        <ol id="eventLog"></ol>
+      </div>
+    </aside>
+
+    <section class="album-panel">
+      <div class="toolbar">
+        <h2>卡冊收集狀況</h2>
+        <div class="progress-meter">
+          <div id="overallProgressBar"></div>
+        </div>
+      </div>
+      <div id="albums" class="albums-grid"></div>
+    </section>
+
+    <section class="control-panel">
+      <div class="panel-head">
+        <div>
+          <h1>抽卡收集測試工具</h1>
+          <p>8 本卡冊收集進度、抽卡事件與完成獎勵通知</p>
+        </div>
+        <button id="resetButton" class="icon-button" title="重置">↻</button>
+      </div>
+
+      <section class="settings-panel">
+        <div class="section-title">
+          <h2>設定</h2>
+          <div class="settings-actions">
+            <button id="testConfigButton" class="secondary-button small">測試設定</button>
+            <button id="applyConfigButton" class="secondary-button small">套用 JSON</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <label for="drawCostInput">單抽價格</label>
+          <input id="drawCostInput" type="number" min="0" step="1" value="290">
+        </div>
+        <textarea id="configInput" spellcheck="false"></textarea>
+      </section>
+
+      <div class="summary-grid" aria-live="polite">
+        <div>
+          <span>抽數</span>
+          <strong id="drawCount">0</strong>
+        </div>
+        <div>
+          <span>收集</span>
+          <strong id="collectionCount">0 / 48</strong>
+        </div>
+        <div>
+          <span>花費</span>
+          <strong id="totalCost">0</strong>
+        </div>
+        <div>
+          <span>獎勵</span>
+          <strong id="totalReward">0</strong>
+        </div>
+        <div>
+          <span>RTP</span>
+          <strong id="rtpValue">0.00%</strong>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="draw-dock">
+    <div id="latestCard" class="latest-card">尚未抽卡</div>
+    <button id="drawButton" class="primary-button">抽 1 張</button>
+    <button id="autoButton" class="secondary-button">Auto</button>
+    <button id="turboButton" class="secondary-button turbo-button">Turbo</button>
+  </section>
+
+  <div id="toastHost" class="toast-host" aria-live="assertive"></div>
+
+  <div id="activityCompleteOverlay" class="activity-complete-overlay" aria-live="assertive" hidden>
+    <div class="activity-complete-card">
+      <div class="activity-complete-title">恭喜完成活動！</div>
+      <div class="activity-complete-subtitle">獲得全冊獎勵</div>
+      <div id="activityCompleteReward" class="activity-complete-reward">0</div>
+      <button id="activityCompleteClose" class="secondary-button">繼續查看</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
