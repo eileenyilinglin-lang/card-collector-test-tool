@@ -119,8 +119,9 @@ textarea {
 
 .settings-actions {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
+  flex-wrap: nowrap;
 }
 
 h1,
@@ -150,6 +151,7 @@ label {
   border: 1px solid transparent;
   border-radius: 8px;
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 120ms ease, background 120ms ease, border 120ms ease, box-shadow 120ms ease;
 }
 
@@ -213,8 +215,10 @@ label {
 
 .secondary-button.small {
   height: 34px;
-  padding: 0 12px;
-  font-size: 14px;
+  padding: 0 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .summary-grid {

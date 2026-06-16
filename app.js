@@ -56,6 +56,7 @@ const elements = {
   activityCompleteClose: document.querySelector("#activityCompleteClose"),
   configInput: document.querySelector("#configInput"),
   applyConfigButton: document.querySelector("#applyConfigButton"),
+  defaultConfigButton: document.querySelector("#defaultConfigButton"),
   testConfigButton: document.querySelector("#testConfigButton"),
   drawCostInput: document.querySelector("#drawCostInput"),
   overallProgressBar: document.querySelector("#overallProgressBar")
@@ -423,12 +424,20 @@ function applyConfigFromTextarea() {
 }
 
 function applyTestConfig() {
+  applyPresetConfig(testConfig, "測試設定已套用", "前 4 張 3%，其餘 44 張 2%");
+}
+
+function applyDefaultConfig() {
+  applyPresetConfig(defaultConfig, "數值設定已套用", "已恢復目前正式機率設定");
+}
+
+function applyPresetConfig(preset, title, message) {
   stopAutoDraw();
-  config = normalizeConfig(structuredClone(testConfig));
+  config = normalizeConfig(structuredClone(preset));
   elements.drawCostInput.value = config.drawCost;
   resetGame();
   syncConfigText();
-  showToast("測試設定已套用", "前 4 張 3%，其餘 44 張 2%", "reward");
+  showToast(title, message, "reward");
 }
 
 function render() {
@@ -613,6 +622,7 @@ elements.eventToggleButton.addEventListener("click", () => {
   elements.appShell.classList.toggle("event-open", !collapsed);
 });
 elements.applyConfigButton.addEventListener("click", applyConfigFromTextarea);
+elements.defaultConfigButton.addEventListener("click", applyDefaultConfig);
 elements.testConfigButton.addEventListener("click", applyTestConfig);
 elements.drawCostInput.addEventListener("change", () => {
   config.drawCost = Number(elements.drawCostInput.value);
