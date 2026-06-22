@@ -10,7 +10,7 @@ const albumColors = [
 ];
 
 const defaultConfig = {
-  drawCost: 290,
+  drawCost: 285,
   albums: [
     { name: "Album_1", reward: 100, cards: makeCards(1, [0.0600, 0.0600, 0.0550, 0.0550, 0.0150, 0.0100]) },
     { name: "Album_2", reward: 200, cards: makeCards(7, [0.0575, 0.0575, 0.0500, 0.0500, 0.0075, 0.0045]) },
@@ -22,6 +22,21 @@ const defaultConfig = {
     { name: "Album_8", reward: 5000, cards: makeCards(43, [0.0025, 0.0025, 0.0025, 0.0015, 0.0003, 0.0002]) }
   ],
   fullSetReward: 10000
+};
+
+const valueConfigV2 = {
+  drawCost: 285,
+  albums: [
+    { name: "Album_1", reward: 100, cards: makeCards(1, [0.0600, 0.0600, 0.0550, 0.0550, 0.0175, 0.0075]) },
+    { name: "Album_2", reward: 200, cards: makeCards(7, [0.0575, 0.0575, 0.0500, 0.0500, 0.0090, 0.0030]) },
+    { name: "Album_3", reward: 300, cards: makeCards(13, [0.0450, 0.0450, 0.0375, 0.0375, 0.0085, 0.0015]) },
+    { name: "Album_4", reward: 400, cards: makeCards(19, [0.0400, 0.0400, 0.0375, 0.0275, 0.0050, 0.0010]) },
+    { name: "Album_5", reward: 500, cards: makeCards(25, [0.0350, 0.0350, 0.0250, 0.0145, 0.0038, 0.0007]) },
+    { name: "Album_6", reward: 1000, cards: makeCards(31, [0.0125, 0.0125, 0.0125, 0.0075, 0.0028, 0.0004]) },
+    { name: "Album_7", reward: 2500, cards: makeCards(37, [0.0050, 0.0050, 0.0050, 0.0030, 0.0018, 0.0002]) },
+    { name: "Album_8", reward: 5000, cards: makeCards(43, [0.0025, 0.0025, 0.0025, 0.0015, 0.00068, 0.00012]) }
+  ],
+  fullSetReward: 20000
 };
 
 const testConfig = buildTestConfig();
@@ -423,6 +438,10 @@ function applyConfigFromTextarea() {
   }
 }
 
+function applyValueConfigV2() {
+  applyPresetConfig(valueConfigV2, "數值設定v2已套用", "已套用 cost 285、最新卡片機率與全冊獎勵");
+}
+
 function applyTestConfig() {
   applyPresetConfig(testConfig, "測試設定已套用", "前 4 張 3%，其餘 44 張 2%");
 }
@@ -621,7 +640,7 @@ elements.eventToggleButton.addEventListener("click", () => {
   const collapsed = elements.eventPanel.classList.toggle("collapsed");
   elements.appShell.classList.toggle("event-open", !collapsed);
 });
-elements.applyConfigButton.addEventListener("click", applyConfigFromTextarea);
+elements.applyConfigButton.addEventListener("click", applyValueConfigV2);
 elements.defaultConfigButton.addEventListener("click", applyDefaultConfig);
 elements.testConfigButton.addEventListener("click", applyTestConfig);
 elements.drawCostInput.addEventListener("change", () => {
